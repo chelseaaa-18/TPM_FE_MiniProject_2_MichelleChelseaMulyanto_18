@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fumart - Seller Dashboard</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="brand">
+            <h1><span class="brand-text">Fumart</span> <span class="brand-subtitle">for seller</span></h1>
+        </div>
+        <div class="user-profile">
+            <i class="fas fa-user"></i>
+        </div>
+    </header>
+
+    <div class="layout-container">
+        <aside class="sidebar">
+            <nav class="nav-menu">
+                <a href="#" class="nav-item">
+                    <i class="fas fa-th-large"></i> Dashboard
+                </a>
+                <a href="#" class="nav-item active" onclick="showSection('product-list')">
+                    <i class="fas fa-box"></i> Products
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-clipboard-list"></i> Orders
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="fas fa-cog"></i> Settings
+                </a>
+            </nav>
+            
+            <div class="nav-footer">
+                <a href="#" class="nav-item"><i class="fas fa-question-circle"></i> Help</a>
+                <a href="#" class="nav-item"><i class="fas fa-comment-alt"></i> Feedback</a>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <section id="product-list" class="content-section active">
+                <div class="section-header">
+                    <h2 class="page-title">Products</h2>
+                    <button class="btn-primary" onclick="showSection('add-product')">
+                        <i class="fas fa-plus"></i> Add Product
+                    </button>
+                </div>
+                <div class="product-grid" id="product-container">
+                    </div>
+            </section>
+
+            <section id="add-product" class="content-section" style="display:none;">
+                <h2 class="page-title-form">Add Product</h2>
+                <div class="form-card">
+                    <form onsubmit="handleAddSubmit(event)">
+                        <div class="form-group">
+                            <label>Product Name:</label>
+                            <input type="text" id="add-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Product Category:</label>
+                            <input type="text" id="add-category" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Price:</label>
+                            <input type="text" id="add-price" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Desc:</label>
+                            <textarea id="add-desc" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Photo:</label>
+                            <input type="file" class="custom-file-input">
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary btn-wide">Add Product</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <section id="update-product" class="content-section" style="display:none;">
+                <h2 class="page-title-form">Update Product</h2>
+                <div class="form-card">
+                    <form onsubmit="handleUpdateSubmit(event)">
+                        <input type="hidden" id="edit-id">
+                        
+                        <div class="form-group">
+                            <label>Product Name:</label>
+                            <input type="text" id="edit-name">
+                        </div>
+                        <div class="form-group">
+                            <label>Product Category:</label>
+                            <input type="text" id="edit-category">
+                        </div>
+                        <div class="form-group">
+                            <label>Price:</label>
+                            <input type="text" id="edit-price">
+                        </div>
+                        <div class="form-group">
+                            <label>Desc:</label>
+                            <textarea id="edit-desc"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Photo:</label>
+                            <input type="file" class="custom-file-input">
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="form-actions">
+                            <button type="submit" class="btn-primary btn-wide">Update Product</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
